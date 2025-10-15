@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Practical Slips Portal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      color: #00796b;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    li {
+      margin: 0.5rem 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: #0288d1;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: #01579b;
+      text-decoration: underline;
+    }
+
+    .download-all {
+      display: block;
+      text-align: center;
+      margin-bottom: 1rem;
+      font-weight: bold;
+      color: #d32f2f;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .card h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Practical Slips Download Center</h1>
+  <div class="grid">
+    <!-- JAVA Slips -->
+    <div class="card">
+      <h2>☕ JAVA Slips</h2>
+      <a class="download-all" href="JAVA Practicle Slip .txt" download>Download All JAVA Files</a>
+      <ul>
+        <li><a href="JAVA  Slip No 1.txt" download>Slip No 1</a></li>
+        <li><a href="JAVA  Slip No 2.txt" download>Slip No 2</a></li>
+        <li><a href="JAVA  Slip No 3.txt" download>Slip No 3</a></li>
+        <li><a href="JAVA  Slip No 4.txt" download>Slip No 4</a></li>
+        <li><a href="JAVA  Slip No 5.txt" download>Slip No 5</a></li>
+        <li><a href="JAVA  Slip No 6.txt" download>Slip No 6</a></li>
+        <li><a href="JAVA  Slip No 8.txt" download>Slip No 8</a></li>
+        <li><a href="JAVA  Slip No 10.txt" download>Slip No 10</a></li>
+        <li><a href="JAVA  Slip No 11.txt" download>Slip No 11</a></li>
+        <li><a href="JAVA  Slip No 14.txt" download>Slip No 14</a></li>  
+        <li><a href="JAVA  Slip No 16.txt" download>Slip No 16</a></li>
+        <li><a href="JAVA  Slip No 17.txt" download>Slip No 17</a></li>
+        <li><a href="JAVA  Slip No 18.txt" download>Slip No 18</a></li>
+        <li><a href="JAVA  Slip No 19.txt" download>Slip No 19</a></li>
+        <li><a href="JAVA  Slip No 20.txt" download>Slip No 20</a></li>
+        <li><a href="JAVA  Slip No 22.txt" download>Slip No 22</a></li>
+        <li><a href="JAVA  Slip No 23.txt" download>Slip No 23</a></li>
+        <li><a href="JAVA  Slip No 24.txt" download>Slip No 24</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const links = document.querySelectorAll("a[download]");
+      links.forEach(link => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const fileUrl = this.getAttribute("href");
+          const anchor = document.createElement("a");
+          anchor.href = encodeURI(fileUrl);
+          anchor.download = "";
+          document.body.appendChild(anchor);
+          anchor.click();
+          document.body.removeChild(anchor);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
